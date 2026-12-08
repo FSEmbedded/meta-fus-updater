@@ -16,14 +16,7 @@ CERT_PURPOSE = "system"
 inherit cert-handler
 
 python () {
-    if d.getVar("FIRMWARE_VERSION") == None:
-        bb.fatal("FIRMWARE_VERSION is not defined!")
-    else:
-        try:
-            int(d.getVar("FIRMWARE_VERSION"))
-        except:
-            var = d.getVar("FIRMWARE_VERSION")
-            bb.fatal(f"FIRMWARE_VERSION :\"{var} is not convertable into int")
+    fus_check_version(d, "FIRMWARE_VERSION")
 }
 
 # overwrite default installation to disable warnings
