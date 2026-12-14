@@ -9,6 +9,12 @@ DEPENDS = " \
     openssl-native \
 "
 
+python () {
+    fus_check_version(d, "FIRMWARE_VERSION")
+    if d.getVar("FUS_APPLICATION_DEPLOY_MODE") == "container":
+        fus_check_version(d, "APPLICATION_VERSION")
+}
+
 # Recreate the historic unqualified artifact name next to the per-image one. The link
 # is relative because sstate refuses absolute symlinks pointing into TMPDIR.
 # $1 = directory, $2 = real file name, $3 = legacy name

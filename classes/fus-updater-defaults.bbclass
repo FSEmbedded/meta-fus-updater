@@ -21,6 +21,16 @@ FUS_APPLICATION_DEPLOY_MODE ?= "container"
 # Variables for firmware image creation
 FIRMWARE_VERSION ?= "20241019"
 
+# The versions go into the fsupdate.json sed, the bundle version, the update manifests
+# and tool arguments: only characters that pass all of these unchanged, and no leading
+# "-" that a tool would read as an option.
+def fus_check_version(d, name):
+    import re
+    value = d.getVar(name) or ""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", value):
+        bb.fatal(f"{name} \"{value}\" is empty or invalid "
+                 f"(allowed: A-Z a-z 0-9 . _ -, starting with a letter or digit)")
+
 FS_PROVISIONING_SERVICE_DIR_NAME ?= "fs-provisioning"
 
 FSUP_IMAGE_DIR_NAME ?= "fsup-framework-bin"
